@@ -1,0 +1,189 @@
+using System;
+using System.Collections.Generic;
+
+namespace HospitalSystem
+{
+    class Patient
+    {
+        // Private saheler
+        private int PatientID;
+        private string FullName;
+        private int Age;
+        private string Gender;
+        private string Phone;
+        private string Disease;
+        private string DoctorName;
+        private DateTime AppointmentDate;
+
+        // Getter və Setter metodları
+
+        public int getPatientID()
+        {
+            return PatientID;
+        }
+
+        public void setPatientID(int PatientID)
+        {
+            this.PatientID = PatientID;
+        }
+
+        public string getFullName()
+        {
+            return FullName;
+        }
+
+        public void setFullName(string FullName)
+        {
+            this.FullName = FullName;
+        }
+
+        public int getAge()
+        {
+            return Age;
+        }
+
+        public void setAge(int Age)
+        {
+            this.Age = Age;
+        }
+
+        public string getGender()
+        {
+            return Gender;
+        }
+
+        public void setGender(string Gender)
+        {
+            this.Gender = Gender;
+        }
+
+        public string getPhone()
+        {
+            return Phone;
+        }
+
+        public void setPhone(string Phone)
+        {
+            this.Phone = Phone;
+        }
+
+        public string getDisease()
+        {
+            return Disease;
+        }
+
+        public void setDisease(string Disease)
+        {
+            this.Disease = Disease;
+        }
+
+        public string getDoctorName()
+        {
+            return DoctorName;
+        }
+
+        public void setDoctorName(string DoctorName)
+        {
+            this.DoctorName = DoctorName;
+        }
+
+        public DateTime getAppointmentDate()
+        {
+            return AppointmentDate;
+        }
+
+        public void setAppointmentDate(DateTime AppointmentDate)
+        {
+            this.AppointmentDate = AppointmentDate;
+        }
+
+        // Xəstə məlumatlarını göstərən metod
+        public void ShowInfo()
+        {
+            Console.WriteLine("===== Xəstə Məlumatı =====");
+
+            Console.WriteLine("ID: " + PatientID);
+            Console.WriteLine("Ad Soyad: " + FullName);
+            Console.WriteLine("Yaş: " + Age);
+            Console.WriteLine("Cins: " + Gender);
+            Console.WriteLine("Telefon: " + Phone);
+            Console.WriteLine("Xəstəlik: " + Disease);
+            Console.WriteLine("Həkim: " + DoctorName);
+            Console.WriteLine("Randevu Tarixi: " + AppointmentDate);
+            Console.WriteLine("---------------------------");
+        }
+    }
+
+    class Program
+    {
+        static List<Patient> patients = new List<Patient>();
+
+        // Xəstə əlavə et
+        static void AddPatient(Patient patient)
+        {
+            patients.Add(patient);
+        }
+
+        // Xəstə sil
+        static void DeletePatient(int id)
+        {
+            foreach (Patient patient in patients)
+            {
+                if (patient.getPatientID() == id)
+                {
+                    patients.Remove(patient);
+                    return;
+                }
+            }
+        }
+
+        // Xəstə axtar
+        static Patient SearchPatient(int id)
+        {
+            foreach (Patient patient in patients)
+            {
+                if (patient.getPatientID() == id)
+                {
+                    return patient;
+                }
+            }
+
+            return null;
+        }
+
+        // Xəstə haqqinda melumat guncelle
+        static void UpdatePatient(int id, string disease, string doctor)
+        {
+            foreach (Patient patient in patients)
+            {
+                if (patient.getPatientID() == id)
+                {
+                    patient.setDisease(disease);
+                    patient.setDoctorName(doctor);
+                    return;
+                }
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            // Xəstə obyekti yaratmaq
+            Patient patient1 = new Patient();
+
+            // Xəstə məlumatlarını daxil etmək
+            patient1.setPatientID(1);
+            patient1.setFullName("Arzu Huseynova");
+            patient1.setAge(22);
+            patient1.setGender("Qadın");
+            patient1.setPhone("0551234567");
+            patient1.setDisease("Qrip");
+            patient1.setDoctorName("Dr. Kamal Aliyev");
+            patient1.setAppointmentDate(new DateTime(2026, 5, 20, 13, 00, 00));
+
+            // Məlumatları göstərmək
+            patient1.ShowInfo();
+
+            Console.ReadLine();
+        }
+    }
+}
